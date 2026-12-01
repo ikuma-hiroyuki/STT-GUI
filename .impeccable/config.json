@@ -1,0 +1,98 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/overview.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/result-editing.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/result-finished.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/result-proofread.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/step1-folder.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/step2-transcribe.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/step3-running.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/step4-post.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/step5-confirm.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/mock/step6-open.html"
+        ],
+        "createdAt": "2026-12-01T11:20:30.939Z",
+        "reason": "Claude decided: README用のモックで、SwiftUI の小さいボタンや枠の余白をアプリの実装どおりに写しているため"
+      }
+    ]
+  }
+}

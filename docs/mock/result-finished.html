@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>完成品</title>
+<link rel="stylesheet" href="mac.css">
+<style>
+  .window { width: 920px; height: 520px; display: flex; flex-direction: column; }
+  .body { padding: 12px; font-size: 14px; line-height: 1.8; }
+  .body p + p { margin-top: 1em; }
+  del { color: #e8840c; }
+  ins { color: #0a6cff; text-decoration: none; }
+  .side { width: 280px; padding: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid #e5e5e5; }
+  .rejected { opacity: .7; color: #86868b; }
+  .editor { margin: 0 6px 6px; padding: 6px; font-size: 14px; line-height: 1.8; border-top: 1px solid #e5e5e5; flex: 1; }
+  .caret { display: inline-block; width: 1.5px; height: 1.1em; background: #0a6cff; vertical-align: -2px; }
+</style>
+<script src="tips.js"></script></head>
+<body>
+<div class="window">
+  <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div>06_データの集め方</div>
+  <div class="row" style="padding:10px">
+    <div class="seg"><span class="">文字起こし</span><span class="">校正</span><span class="">文章構成</span><span class="on">完成品</span></div>
+    <div class="grow"></div><span class="btn">Finderで表示</span>
+  </div>
+  <div class="divider-h"></div>
+  <div class="row grow" style="align-items:stretch; min-height:0">
+    <div class="col grow">
+      <div class="row" style="padding:10px"><span class="headline grow">AIの版を写したもの</span><span class="btn" data-tip="1|押すと直せる|380,44">直す</span></div>
+      <div class="body"><p>今日はデータの集め方について話します。まずアンケートを作るときは、質問の数を絞ることが大切です。質問が多いと、答える人が途中で疲れてしまい、最後のほうの回答が雑になります。</p><p>次に標本調査の考え方です。全員に聞くのではなく、一部の人を選んで聞きます。選び方に偏りがあると、結果も偏ります。そこで無作為に選ぶことが大事になります。</p></div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="side">
+      <div class="headline">AIの版を写したもの</div>
+      <div>後処理で作り直すと、新しいAIの版で上書きします。</div>
+      <div class="secondary">「直す」で直して保存すると、AIの版との違いから直しを学びます。</div>
+    </div></div>
+</div>
+</body></html>

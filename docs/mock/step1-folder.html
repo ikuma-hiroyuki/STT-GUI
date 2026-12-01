@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>フォルダを選ぶ</title>
+<link rel="stylesheet" href="mac.css">
+<style>
+  .window { width: 1120px; height: 840px; display: flex; flex-direction: column; }
+  .header { padding: 10px 16px; gap: 8px; }
+  .well { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px dashed rgba(134,134,139,.6); border-radius: 6px; }
+  .list-row { display: flex; align-items: center; gap: 8px; padding: 5px 16px; height: 30px; }
+  .list-row.selected { background: #dce9ff; }
+  .stage { width: 108px; font-size: 12px; flex: none; }
+  .inspector { width: 316px; padding: 16px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .box { padding: 8px; border-radius: 6px; font-size: 12px; }
+  .empty { margin: 24px; border: 2px dashed #86868b; border-radius: 12px; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; gap: 12px; flex: 1; }
+  .progress { height: 6px; border-radius: 3px; background: #e4e4e6; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: #0a6cff; }
+  .alert { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); width: 300px; z-index: 5;
+           background: #f6f6f6; border-radius: 14px; padding: 18px 16px 14px; text-align: center;
+           box-shadow: 0 0 0 .5px rgba(0,0,0,.2), 0 20px 50px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 10px; }
+  .alert .btn { width: 100%; padding: 5px 10px; }
+  .dim { position: absolute; inset: 30px 0 0 0; background: rgba(0,0,0,.12); z-index: 4; }
+</style>
+<script src="tips.js"></script></head>
+<body>
+<div class="window">
+  <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div>STT-GUI</div>
+  
+  <div class="row header">
+    <div class="well" style="width:260px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#0a6cff" stroke-width="1.5" stroke-linejoin="round"><path d="M1.5 3.2c0-.9.7-1.6 1.6-1.6h4.2l1.8 2h7.8c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H3.1c-.9 0-1.6-.7-1.6-1.6z"/><path d="M1.5 6h17"/></svg>
+      <div class="col"><span class="caption secondary">対象フォルダ(ドロップ可)</span><span>未選択</span></div></div>
+    <div class="well" style="width:320px; opacity:.5"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="#0a6cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5v8M6.8 6.5 10 9.7l3.2-3.2"/><path d="M5 5.5H3.6c-.9 0-1.6.7-1.6 1.6v7.3c0 .9.7 1.6 1.6 1.6h12.8c.9 0 1.6-.7 1.6-1.6V7.1c0-.9-.7-1.6-1.6-1.6H15"/></svg>
+      <div class="col"><span class="caption secondary">出力先(ドロップ可)</span><span>対象を指定すると決まります</span></div></div>
+    
+    <div class="grow"></div>
+    <span class="btn disabled">完成品フォルダを開く</span>
+    <span class="btn">詳細設定…</span>
+  </div>
+  <div class="divider-h"></div>
+  <div class="row grow" style="align-items:stretch; min-height:0">
+    
+    <div class="col grow">
+      <div class="empty" data-tip="1|フォルダをここにドラッグ|70,150">
+        <div><svg width="48" height="40" viewBox="0 0 20 16" fill="none" stroke="#0a6cff" stroke-width="1.2" stroke-linejoin="round"><path d="M1.5 3.2c0-.9.7-1.6 1.6-1.6h4.2l1.8 2h7.8c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H3.1c-.9 0-1.6-.7-1.6-1.6z"/><path d="M1.5 6h17"/></svg></div>
+        <div style="font-size:20px; font-weight:700">音声や動画のフォルダを、ここにドロップ</div>
+        <div class="secondary">出力先は、そのフォルダの中の「STT-GUI出力」になります。</div>
+        <span class="btn" data-tip="2|または、ここを押して選ぶ|490,512">フォルダを選ぶ…</span>
+      </div>
+    </div>
+    <div class="divider-v"></div>
+    
+    <div class="inspector">
+      <div class="col" style="gap:8px">
+      <div class="headline">文字起こし</div>
+      <div class="field"><span class="label">認識</span><span class="popup"><span>Apple Speech</span></span></div>
+      <div class="field"><span class="label">モデル</span><span class="popup"><span>ja-JP</span></span></div>
+      <div class="row"><span class="green callout grow">✓ 使用可</span><span class="link callout">モデルの管理</span></div>
+      <div class="toggle-row"><span class="check"></span>完了済みも作り直す</div>
+      <span class="btn prominent disabled">文字起こしを開始</span><div class="callout secondary">一覧で項目を選んでください。</div>
+      </div>
+      <div class="divider-h" style="margin:8px -16px"></div>
+      <div class="col" style="gap:8px">
+      <div class="headline">校正と文章構成</div>
+      <div class="row"><span class="subhead grow">校正</span><span class="btn small">接続テスト</span></div>
+      
+      <div class="field"><span class="label">AI</span><span class="popup"><span>Claude Code</span></span></div>
+      <div class="field"><span class="label">モデル</span><span class="popup"><span>sonnet(Sonnet 5.5)</span></span></div>
+      <div class="field"><span class="label">エフォート</span><span class="popup"><span>medium</span></span></div>
+      <div class="row callout"><span class="green grow">● 検出</span><span class="btn small">再確認</span></div>
+      <div class="subhead" style="margin-top:4px">文章構成</div>
+      <div class="toggle-row"><span class="check on"></span>校正と同じ設定を使う</div>
+      <div class="box" style="background:rgba(134,134,139,.12)">文章とスライドの読み取り結果を <b>Anthropic(外部サービス)</b>に送ります。開始前に確認します。</div>
+      <div class="box" style="border:1px solid rgba(134,134,139,.3)">人の直しから学んだ例: 校正に 0件、文章構成に 0件を渡します<br><span class="link">学習材料を管理…</span></div>
+      <div class="toggle-row"><span class="check"></span>完了済みも作り直す(校正と構成)</div>
+      <span class="btn prominent disabled">校正・構成を開始</span><div class="callout secondary">一覧で項目を選んでください。</div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+</body></html>

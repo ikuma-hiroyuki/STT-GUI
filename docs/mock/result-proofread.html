@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>校正の結果</title>
+<link rel="stylesheet" href="mac.css">
+<style>
+  .window { width: 920px; height: 520px; display: flex; flex-direction: column; }
+  .body { padding: 12px; font-size: 14px; line-height: 1.8; }
+  .body p + p { margin-top: 1em; }
+  del { color: #e8840c; }
+  ins { color: #0a6cff; text-decoration: none; }
+  .side { width: 280px; padding: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid #e5e5e5; }
+  .rejected { opacity: .7; color: #86868b; }
+  .editor { margin: 0 6px 6px; padding: 6px; font-size: 14px; line-height: 1.8; border-top: 1px solid #e5e5e5; flex: 1; }
+  .caret { display: inline-block; width: 1.5px; height: 1.1em; background: #0a6cff; vertical-align: -2px; }
+</style>
+<script src="tips.js"></script></head>
+<body>
+<div class="window">
+  <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div>06_データの集め方</div>
+  <div class="row" style="padding:10px">
+    <div class="seg"><span class="">文字起こし</span><span class="on" data-tip="1|見たい結果を選ぶ|330,44">校正</span><span class="">文章構成</span><span class="">完成品</span></div>
+    <div class="grow"></div><span class="btn">Finderで表示</span>
+  </div>
+  <div class="divider-h"></div>
+  <div class="row grow" style="align-items:stretch; min-height:0">
+    <div class="body grow">今日はデータの集め方について話します。<del>えー、</del>まず<del>アンケード</del><ins>アンケート</ins>を作るときは、質問の数を絞ることが大切です。質問が多いと、答える人が途中で疲れてしまい、最後のほうの回答が雑になります。次に<del>ひょうほん</del><ins>標本</ins>調査の考え方です。全員に聞くのではなく、一部の人を選んで聞きます。選び方に偏りがあると、結果も偏ります。そこで<del>無作意</del><ins>無作為</ins>に選ぶことが大事になります。</div>
+    <div class="divider-v"></div>
+    <div class="side">
+      <div class="headline">AIの直し 4件</div>
+      <div class="row caption" style="gap:8px"><del>消した文字</del><ins>加えた文字</ins></div>
+      <div class="item"><span class="caption secondary">00:00:00</span><span>えー、まず → まず</span><span class="caption secondary">文脈</span></div>
+      <div class="item"><span class="caption secondary">00:00:00</span><span>アンケード → アンケート</span><span class="caption secondary">スライド</span></div>
+      <div class="item"><span class="caption secondary">00:00:30</span><span>ひょうほん調査 → 標本調査</span><span class="caption secondary">スライド</span></div>
+      <div class="item"><span class="caption secondary">00:01:00</span><span>無作意 → 無作為</span><span class="caption secondary">文脈</span></div>
+      <div class="headline" style="margin-top:8px">反映しなかった直し 1件</div>
+      <div class="caption secondary">AIが挙げましたが、本文には入れていません。</div>
+      <div class="item rejected"><span style="text-decoration:line-through">相関関数 → 相関係数</span><span class="caption">理由: 該当なし</span></div>
+    </div></div>
+</div>
+</body></html>

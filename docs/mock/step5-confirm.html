@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>送信の確認</title>
+<link rel="stylesheet" href="mac.css">
+<style>
+  .window { width: 1120px; height: 840px; display: flex; flex-direction: column; }
+  .header { padding: 10px 16px; gap: 8px; }
+  .well { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px dashed rgba(134,134,139,.6); border-radius: 6px; }
+  .list-row { display: flex; align-items: center; gap: 8px; padding: 5px 16px; height: 30px; }
+  .list-row.selected { background: #dce9ff; }
+  .stage { width: 108px; font-size: 12px; flex: none; }
+  .inspector { width: 316px; padding: 16px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .box { padding: 8px; border-radius: 6px; font-size: 12px; }
+  .empty { margin: 24px; border: 2px dashed #86868b; border-radius: 12px; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; gap: 12px; flex: 1; }
+  .progress { height: 6px; border-radius: 3px; background: #e4e4e6; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: #0a6cff; }
+  .alert { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); width: 300px; z-index: 5;
+           background: #f6f6f6; border-radius: 14px; padding: 18px 16px 14px; text-align: center;
+           box-shadow: 0 0 0 .5px rgba(0,0,0,.2), 0 20px 50px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 10px; }
+  .alert .btn { width: 100%; padding: 5px 10px; }
+  .dim { position: absolute; inset: 30px 0 0 0; background: rgba(0,0,0,.12); z-index: 4; }
+</style>
+<script src="tips.js"></script></head>
+<body>
+<div class="window">
+  <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div>STT-GUI</div>
+  
+  <div class="row header">
+    <div class="well" style="width:260px"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#0a6cff" stroke-width="1.5" stroke-linejoin="round"><path d="M1.5 3.2c0-.9.7-1.6 1.6-1.6h4.2l1.8 2h7.8c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H3.1c-.9 0-1.6-.7-1.6-1.6z"/><path d="M1.5 6h17"/></svg>
+      <div class="col"><span class="caption secondary">対象フォルダ(ドロップ可)</span><span>講義の録音</span></div></div>
+    <div class="well" style="width:320px"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="#0a6cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5v8M6.8 6.5 10 9.7l3.2-3.2"/><path d="M5 5.5H3.6c-.9 0-1.6.7-1.6 1.6v7.3c0 .9.7 1.6 1.6 1.6h12.8c.9 0 1.6-.7 1.6-1.6V7.1c0-.9-.7-1.6-1.6-1.6H15"/></svg>
+      <div class="col"><span class="caption secondary">出力先(ドロップ可)</span><span>講義の録音/STT-GUI出力</span></div></div>
+    <span class="secondary">6件</span>
+    <div class="grow"></div>
+    <span class="btn">完成品フォルダを開く</span>
+    <span class="btn">詳細設定…</span>
+  </div>
+  <div class="divider-h"></div>
+  <div class="row grow" style="align-items:stretch; min-height:0">
+    
+    <div class="col grow">
+      <div class="row" style="padding:8px 16px">
+        <div class="seg"><span class="on">すべて 6</span><span>未処理 3</span><span>要確認 0</span><span>失敗 1</span></div>
+        <div class="grow"></div>
+        <div class="search">タイトルを検索</div>
+      </div>
+      <div class="row callout secondary" style="padding:6px 16px; gap:8px">
+        <span class="check"></span>
+        <span class="grow">2件を選択中</span>
+        <span class="stage">文字起こし</span><span class="stage">校正</span><span class="stage">構成</span>
+      </div>
+      <div class="divider-h"></div>
+      <div class="col grow"><div class="list-row"><span class="check "></span><span class="grow">01_はじめに</span><span class="stage green">✓ 完了</span><span class="stage green">✓ 完了</span><span class="stage green">✓ 完了</span></div><div class="list-row"><span class="check "></span><span class="grow">02_ゲスト講演</span><span class="stage green">✓ 完了</span><span class="stage green">✓ 完了</span><span class="stage green">✓ 完了</span></div><div class="list-row"><span class="check on"></span><span class="grow">03_グラフの読み方</span><span class="stage green">✓ 完了</span><span class="stage secondary">—</span><span class="stage secondary">—</span></div><div class="list-row"><span class="check "></span><span class="grow">04_まとめと質疑応答</span><span class="stage green">✓ 完了</span><span class="stage red">× 失敗</span><span class="stage secondary">—</span></div><div class="list-row"><span class="check "></span><span class="grow">05_補足資料の説明</span><span class="stage green">✓ 完了</span><span class="stage green">✓ 完了</span><span class="stage green">✓ 完了・直しあり</span></div><div class="list-row"><span class="check on"></span><span class="grow">06_データの集め方</span><span class="stage green">✓ 完了</span><span class="stage secondary">—</span><span class="stage secondary">—</span></div></div>
+      <div class="divider-h"></div>
+      <div class="row" style="padding:6px 16px; gap:8px">
+        <span class="btn">ログを表示</span>
+        <span class="grow secondary callout" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">接続テスト(校正 claude sonnet): OK</span>
+        <span class="btn">再読み込み</span>
+      </div>
+    </div>
+    <div class="divider-v"></div>
+    
+    <div class="inspector">
+      <div class="col" style="gap:8px">
+      <div class="headline">文字起こし</div>
+      <div class="field"><span class="label">認識</span><span class="popup"><span>Qwen3-ASR</span></span></div>
+      <div class="field"><span class="label">モデル</span><span class="popup" style="width:220px"><span>mlx-community/Qwen3-ASR-1.7B-8bit</span></span></div>
+      <div class="row"><span class="green callout grow">✓ 使用可</span><span class="link callout">モデルの管理</span></div>
+      <div class="toggle-row"><span class="check"></span>完了済みも作り直す</div>
+      <span class="btn prominent disabled">文字起こしを開始</span><div class="callout secondary">選んだ項目は文字起こし済みです。</div>
+      </div>
+      <div class="divider-h" style="margin:8px -16px"></div>
+      <div class="col" style="gap:8px">
+      <div class="headline">校正と文章構成</div>
+      <div class="row"><span class="subhead grow">校正</span><span class="btn small">接続テスト</span></div>
+      <div class="caption green">接続テスト: OK</div>
+      <div class="field"><span class="label">AI</span><span class="popup"><span>Claude Code</span></span></div>
+      <div class="field"><span class="label">モデル</span><span class="popup"><span>sonnet(Sonnet 5.5)</span></span></div>
+      <div class="field"><span class="label">エフォート</span><span class="popup"><span>medium</span></span></div>
+      <div class="row callout"><span class="green grow">● 検出</span><span class="btn small">再確認</span></div>
+      <div class="subhead" style="margin-top:4px">文章構成</div>
+      <div class="toggle-row"><span class="check on"></span>校正と同じ設定を使う</div>
+      <div class="box" style="background:rgba(134,134,139,.12)">文章とスライドの読み取り結果を <b>Anthropic(外部サービス)</b>に送ります。開始前に確認します。</div>
+      <div class="box" style="border:1px solid rgba(134,134,139,.3)">人の直しから学んだ例: 校正に 3件、文章構成に 1件を渡します<br><span class="link">学習材料を管理…</span></div>
+      <div class="toggle-row"><span class="check"></span>完了済みも作り直す(校正と構成)</div>
+      <span class="btn prominent">2件を校正・構成</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="dim"></div>
+  <div class="alert">
+    <div style="font-size:34px">⚠️</div>
+    <div class="headline">外部サービスへ送信して後処理を始めますか?</div>
+    <div class="callout">Claude Code(Anthropic)へ、文字起こしの全文とスライドのOCR結果が送信されます。<br>人が直した例4件も送ります。<br>対象: 2件</div>
+    <span class="btn prominent" style="font-size:13px; padding:5px 10px" data-tip="5|内容を読んで、よければ押す|725,318">送信して開始</span>
+    <span class="btn">キャンセル</span>
+  </div>
+</div>
+</body></html>
